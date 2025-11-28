@@ -1,27 +1,24 @@
-
 import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ResourcesController } from './resources/resources.controller';
-import { ResourcesService } from './resources/resources.service';
-import { ManagerController } from './manager/manager.controller';
-import { ManagerService } from './manager/manager.service';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { ManagerModule }  from './manager/maneger.module';
+import { ManagerModule } from './manager/maneger.module'; // fix the typo
+
 @Module({
-  imports: [TypeOrmModule.forRoot(
- { type: 'postgres',
- host: 'localhost',
- port: 5432,
- username: 'postgres',
- password: 'root',
- database: 'resourcedb',//Change to your database name
- autoLoadEntities: true,
- synchronize: true,
- } ),
- ManagerModule,
-],
-  controllers: [AppController,ResourcesController, ManagerController],
-  providers: [AppService,ResourcesService,ManagerService],
+  imports: [
+    TypeOrmModule.forRoot({
+      type: 'postgres',
+      host: 'localhost',
+      port: 5432,
+      username: 'postgres',
+      password: 'root',
+      database: 'rmsdb',
+      autoLoadEntities: true,
+      synchronize: true, // only for dev
+    }),
+    ManagerModule, // this already includes controller/service
+  ],
+  controllers: [AppController],
+  providers: [AppService],
 })
 export class AppModule {}

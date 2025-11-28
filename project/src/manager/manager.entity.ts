@@ -1,20 +1,49 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  OneToOne,
+  OneToMany,
+  JoinColumn,
+} from 'typeorm';
+import { ManagerProfile } from './profile.entity';
+import { RequestEntity } from './request.entity';
 
 @Entity('managers')
 export class ManagerEntity {
-  @PrimaryGeneratedColumn({ unsigned: true })
+  @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ length: 100 })
-  name: string;
+  @Column()
+  fullName: string;
 
-  @Column({ type: 'int', unsigned: true })
+@Column({ type: 'varchar', nullable: true })
+username: string;
+  @Column()
+  email: string;
+
+  @Column({ type: 'bigint' })
+  phone: number;
+
+  @Column()
   age: number;
 
-  @Column({
-    type: 'enum',
-    enum: ['active', 'inactive'],
-    default: 'active'
+  @Column()
+  gender: string;
+
+  @Column()
+  password: string;
+
+  @Column({ default: true })
+  isActive: boolean;
+
+  @OneToOne(() => ManagerProfile, (profile) => profile.manager, {
+    cascade: true,
+    eager: true,
   })
-  status: 'active' | 'inactive';
+  @JoinColumn()
+  profile: ManagerProfile;
+
+  @OneToMany(() => RequestEntity, (request) => request.manager)
+  requests: RequestEntity[];
 }

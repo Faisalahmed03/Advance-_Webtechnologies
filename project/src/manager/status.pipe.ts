@@ -1,15 +1,11 @@
-import { PipeTransform, BadRequestException } from '@nestjs/common';
+import { PipeTransform, Injectable, BadRequestException } from '@nestjs/common';
 
-export class StatusPipe implements PipeTransform {
+@Injectable()
+export class PhonePipe implements PipeTransform {
   transform(value: any) {
-    const valid = ['active', 'inactive'];
-
-    if (!valid.includes(value)) {
-      throw new BadRequestException(
-        "Status must be 'active' or 'inactive'"
-      );
+    if (isNaN(value)) {
+      throw new BadRequestException('Phone number must be numeric');
     }
-
-    return value;
+    return Number(value);
   }
 }

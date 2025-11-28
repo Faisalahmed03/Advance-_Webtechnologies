@@ -1,14 +1,46 @@
-import { IsString, MaxLength, IsInt, Min, IsOptional } from 'class-validator';
+import {
+  IsString,
+  IsEmail,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  Min,
+  MaxLength,
+  MinLength,
+} from 'class-validator';
 
 export class ManagerDto {
   @IsString()
-  @MaxLength(100)
-  name: string;
+  @IsNotEmpty()
+  fullName: string;
 
-  @IsInt()
-  @Min(0)
+  @IsString()
+  @MinLength(4)
+  username: string;
+
+  @IsNumber()
+  @Min(18)
   age: number;
 
-  @IsOptional()
-  status?: 'active' | 'inactive';
+  @IsString()
+  gender: string;
+
+  @IsEmail()
+  email: string;
+
+  @IsNumber()
+  phone: number;
+
+  @IsString()
+  @MaxLength(300)
+  address: string;
+
+  @IsString()
+  @MinLength(6)
+  password: string;
+}
+
+export class UpdatePhoneDto {
+  @IsNumber()
+  phone: number;
 }
